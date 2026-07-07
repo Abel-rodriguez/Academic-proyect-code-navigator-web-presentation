@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+  functions = "dist/server"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  # The nitro netlify preset emits an ES module function with all deps inlined.
+  node_bundler = "none"
+  # The SSR function is server.mjs (re-exports main.mjs). Include all sibling
+  # files so its relative imports resolve at runtime.
+  included_files = ["dist/server/**"]
+
+[functions."server"]
+  included_files = ["dist/server/**"]
+
+[dev]
+  command = "npm run dev"
+  targetPort = 8080
